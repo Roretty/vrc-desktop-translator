@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="VRChatの音声とチャットボックスを翻訳する、Windows向け非公式アプリ。日本語の初期設定ガイド付き。">
+<title>VRC Desktop Translator | VRChatの会話を翻訳</title>
+<link rel="stylesheet" href="style.css">
+<header class="shell nav">
+  <a class="brand" href="https://feathercloth.uk/">KISHII / FRAGMENTS</a>
+  <nav aria-label="ナビゲーション"><a href="#features">機能</a><a href="guide.html">使い方</a><a href="https://github.com/Roretty/vrc-desktop-translator">GitHub</a></nav>
+</header>
+<main>
+  <section class="shell hero">
+    <div>
+      <p class="eyebrow">PROJECTS / VRCHAT / WINDOWS</p>
+      <h1>VRC Desktop<br>Translator</h1>
+      <p class="lead">VRChatの会話を聞き取って翻訳。自分の発言はチャットボックスへ、相手の吹き出しは元の位置に重ねて表示できます。</p>
+      <a class="button" href="guide.html">設定・使い方</a>
+    </div>
+    <figure>
+      <div class="scene" aria-label="中国語の吹き出しに日本語訳を重ねる表示例">
+        <div class="scene-title">CHATBOX OCR <span>中国語 → 日本語</span></div>
+        <div class="bubbles">
+          <div class="bubble translated" lang="ja">こんばんは！ 今、何してるの？</div>
+          <div class="bubble original" lang="zh-Hans">晚上好！你现在在做什么？</div>
+          <div class="avatar" aria-hidden="true">✦</div>
+        </div>
+        <p class="scene-status">原文の上に訳文を表示</p>
+      </div>
+      <figcaption>表示イメージ。実際のゲーム画面ではありません。</figcaption>
+    </figure>
+  </section>
+  <section class="shell section" id="features">
+    <p class="eyebrow">FEATURES</p><h2>会話に合わせて、表示を選ぶ</h2>
+    <div class="features">
+      <article><span class="tag">マイク・スピーカー</span><h3>話し声を翻訳</h3><p>自分のマイクと、聞こえてくる音声に別々の認識エンジンを設定できます。自分の訳文はOSCで送信。会話履歴は新着に追従します。</p></article>
+      <article><span class="tag">PP-OCRv5</span><h3>吹き出しに訳文を重ねる</h3><p>画面内の最大3件を検出。同じ吹き出しの文字が変われば訳文も更新されます。OCRの処理先はGPU・CPUを選べます。</p></article>
+      <article><span class="tag">STEAMVR / PCVR</span><h3>VRでも字幕を表示</h3><p>話し声の訳文は視界の下に固定。チャットは元の吹き出しの上に表示します。奥行きは近似です。</p></article>
+    </div>
+  </section>
+  <section class="shell section next">
+    <div><p class="eyebrow">GET STARTED</p><h2>まず、1つの翻訳から。</h2><p>音声・吹き出し・SteamVR別に、必要な設定だけ確認できます。</p></div>
+    <a class="button" href="guide.html">設定・使い方ガイド</a>
+  </section>
+</main>
+<footer class="shell">VRC Desktop Translator · VRChatおよびValveと提携していない非公式ツールです。</footer>
+</html>

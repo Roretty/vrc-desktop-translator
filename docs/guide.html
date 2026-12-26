@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設定・使い方 | VRC Desktop Translator</title>
+<link rel="stylesheet" href="style.css">
+<header class="shell nav"><a class="brand" href="./">◈ VRC Desktop Translator</a><nav aria-label="ナビゲーション"><a href="./">紹介サイト</a></nav></header>
+<main class="shell guide">
+<p class="eyebrow">USER GUIDE · 2.3.6</p><h1>設定と使い方</h1>
+<p>WindowsデスクトップとSteamVR経由のPCVR向け。最初は音声かチャットOCRのどちらか一方を試すと、動作を確認しやすくなります。</p>
+<nav aria-label="目次"><a href="#start">初期設定</a><a href="#voice">音声・OSC</a><a href="#ocr">チャットOCR</a><a href="#vr">SteamVR</a><a href="#help">トラブル対処</a></nav>
+<section id="start"><h2>初期設定</h2>
+<ol>
+<li>ポータブル配布版をフォルダごと展開し、<code>VRCDesktopTranslator.exe</code>（更新版は末尾にバージョン番号が付く場合があります）を起動します。実行ファイルだけを別の場所へ移動せず、同じ階層に <code>_internal</code> を置いてください。</li>
+<li>「設定 → モデル・GPU」で翻訳モデルと処理先を選びます。RTX 3050（6GB）なら Hy-MT3 1.8B の軽い形式から。RTX 5080では、大きいモデルをVRAM使用量を見ながら選べます。</li>
+<li>音声を翻訳する場合は音声認識モデルも選び、「選択したモデルを取得 / 検証」を押します。初回のモデル取得にはインターネット接続が必要です。</li>
+<li>「戻る」で保存し、「翻訳を開始」を押します。モデルや音声入力を変更するときは、停止してから設定し、再度開始してください。</li>
+</ol>
+<p class="note">このガイドはアプリ本体を配布するものではありません。WindowsのPC向けで、Quest単体にはインストールできません。</p></section>
+<section id="voice"><h2>音声翻訳・チャットボックス送信</h2>
+<ul>
+<li>「音声・スピーカーの設定」でマイク、相手の音声を取り込む出力先、原文と翻訳先の言語を選びます。メーターが動くことを確認します。</li>
+<li>「モデル・GPU」の「スピーカーは別のエンジンにする」で受信側を分けられます。「今の認識」で、実際に使われているモデルと予備エンジンへの切り替えを確認します。</li>
+<li>訳文をVRChat内に送るには、VRChatで <strong>Action Menu → Options → OSC → Enabled</strong> をオンにし、アプリのOSC送信を有効にします。通常のポートは9000です。まずテスト送信なしで翻訳だけ確認しても構いません。</li>
+<li>複数人の声やBGMが重なると、認識が乱れることがあります。別々のエンジン設定は「マイクとスピーカー」を分ける機能で、重なった声を話者ごとに分離する機能ではありません。</li>
+</ul></section>
+<section id="ocr"><h2>チャットOCR</h2>
+<ol>
+<li>「設定 → チャットOCR」で「デスクトップ：吹き出しの上に訳文を表示」をオンにします。</li>
+<li>「吹き出しの言語」と「吹き出しの翻訳先」を選びます。例：中国語（簡体字）→ 日本語。</li>
+<li>「OCRの処理先」を選びます。「GPU自動」はRTX 3050を優先します。カード名を指定することも、CPUやWindows OCRを選ぶこともできます。</li>
+<li>翻訳を開始し、VRChatをウィンドウまたはボーダーレスで手前に表示します。設定欄の状態表示で、検出状況や使用中のOCRを確認できます。</li>
+</ol>
+<p>PP-OCRv5が文字を読み取り、現在ロード中の翻訳モデル（例：Hy-MT3）が訳します。PP-OCRv5は日本語・英語・簡体字・繁体字に対応し、その他の言語はWindows OCRを使用します。</p>
+<p>最大3件を追跡し、同じ吹き出しは約1秒間隔で読み直します。内容が変わったときだけ訳し直します。急な視点移動や小さな文字では追従できないことがあります。</p></section>
+<section id="vr"><h2>SteamVR経由のPCVR</h2>
+<ul><li>「字幕・詳細」で「SteamVR：音声の訳文を視界の下に固定」をオンにします。</li>
+<li>チャットの場合は「チャットOCR」でSteamVR用の吹き出し表示をオンにします。</li>
+<li>SteamVRでVRChatを表示してから翻訳を開始します。チャット位置は左目の映像から推定するため、VR内で奥行きや位置が少しずれる場合があります。</li></ul></section>
+<section id="help"><h2>うまくいかないとき</h2>
+<dl>
+<dt><strong>モデル取得に失敗する</strong></dt><dd>ネット接続と保存先の空き容量を確認し、対象モデルを選んで再試行します。選んだモデル名と画面のエラーを控えてください。</dd>
+<dt><strong>吹き出しが翻訳されない</strong></dt><dd>翻訳エンジンが開始済みか、原文と翻訳先が異なるか、デスクトップとSteamVRの設定が合っているかを確認します。Windows OCRを使う場合は、原文言語のWindows OCR言語パックが必要です。</dd>
+<dt><strong>VRAMが足りない</strong></dt><dd>「速度・VRAM」を確認し、翻訳モデルを軽くする、または翻訳とOCRを別のGPUに分けます。共有RAMは専用VRAMと同じ性能ではなく、不足分を必ず補えるわけではありません。</dd>
+<dt><strong>履歴に訳文が出るのに相手に届かない</strong></dt><dd>翻訳とOSC送信は別です。送信設定がオンか、VRChat側でOSCが有効か、ポートが一致しているかを確認してください。</dd>
+</dl></section>
+</main>
+<footer class="shell"><a href="./">紹介サイトに戻る</a></footer>
+</html>

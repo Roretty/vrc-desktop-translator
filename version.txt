@@ -1,0 +1,10 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(2,3,6,0), prodvers=(2,3,6,0), mask=0x3f,
+    flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0,0)),
+  kids=[StringFileInfo([StringTable('041104B0', [
+    StringStruct('FileDescription', 'VRC Desktop Translator'),
+    StringStruct('FileVersion', '2.3.6'),
+    StringStruct('ProductName', 'VRC Desktop Translator'),
+    StringStruct('ProductVersion', '2.3.6'),
+    StringStruct('OriginalFilename', 'VRCDesktopTranslator.exe')
+  ])]), VarFileInfo([VarStruct('Translation', [1041,1200])])])
