@@ -6,13 +6,13 @@
 <link rel="stylesheet" href="style.css">
 <header class="shell nav"><a class="brand" href="./">◈ VRC Desktop Translator</a><nav aria-label="ナビゲーション"><a href="./">紹介サイト</a></nav></header>
 <main class="shell guide">
-<p class="eyebrow">USER GUIDE · 2.3.6</p><h1>設定と使い方</h1>
+<p class="eyebrow">USER GUIDE · 2.3.7</p><h1>設定と使い方</h1>
 <p>WindowsデスクトップとSteamVR経由のPCVR向け。最初は音声かチャットOCRのどちらか一方を試すと、動作を確認しやすくなります。</p>
 <nav aria-label="目次"><a href="#start">初期設定</a><a href="#voice">音声・OSC</a><a href="#ocr">チャットOCR</a><a href="#vr">SteamVR</a><a href="#help">トラブル対処</a></nav>
 <section id="start"><h2>初期設定</h2>
 <ol>
 <li>ポータブル配布版をフォルダごと展開し、<code>VRCDesktopTranslator.exe</code>（更新版は末尾にバージョン番号が付く場合があります）を起動します。実行ファイルだけを別の場所へ移動せず、同じ階層に <code>_internal</code> を置いてください。</li>
-<li>「設定 → モデル・GPU」で翻訳モデルと処理先を選びます。RTX 3050（6GB）なら Hy-MT3 1.8B の軽い形式から。RTX 5080では、大きいモデルをVRAM使用量を見ながら選べます。</li>
+<li>「設定 → モデル・GPU」で翻訳モデルと処理先を選びます。特定のGPUは必須ではありません。翻訳にはCPU・対応するCUDA GPU・Vulkan GPUを選べます。まず Hy-MT3 1.8B の軽い形式から試し、速度とメモリに余裕があれば大きいモデルを試してください。</li>
 <li>音声を翻訳する場合は音声認識モデルも選び、「選択したモデルを取得 / 検証」を押します。初回のモデル取得にはインターネット接続が必要です。</li>
 <li>「戻る」で保存し、「翻訳を開始」を押します。モデルや音声入力を変更するときは、停止してから設定し、再度開始してください。</li>
 </ol>
@@ -28,7 +28,7 @@
 <ol>
 <li>「設定 → チャットOCR」で「デスクトップ：吹き出しの上に訳文を表示」をオンにします。</li>
 <li>「吹き出しの言語」と「吹き出しの翻訳先」を選びます。例：中国語（簡体字）→ 日本語。</li>
-<li>「OCRの処理先」を選びます。「GPU自動」はRTX 3050を優先します。カード名を指定することも、CPUやWindows OCRを選ぶこともできます。</li>
+<li>「OCRの処理先」を選びます。「GPU自動」はWindowsの既定のグラフィックスアダプターを使用します。DirectML対応GPUを名前で指定することも、CPUやWindows OCRを選ぶこともできます。</li>
 <li>翻訳を開始し、VRChatをウィンドウまたはボーダーレスで手前に表示します。設定欄の状態表示で、検出状況や使用中のOCRを確認できます。</li>
 </ol>
 <p>PP-OCRv5が文字を読み取り、現在ロード中の翻訳モデル（例：Hy-MT3）が訳します。PP-OCRv5は日本語・英語・簡体字・繁体字に対応し、その他の言語はWindows OCRを使用します。</p>

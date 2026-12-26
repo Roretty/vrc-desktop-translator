@@ -23,9 +23,10 @@ class HardwareTests(unittest.TestCase):
         self.assertEqual(preferred_device(devices,'GPU-old').backend,'cpu')
         self.assertEqual(resolve_device('cpu').device_id,'none')
 
-    def test_keeps_selection_then_prefers_3050_and_never_resolves_missing_to_cpu(self):
+    def test_keeps_selection_then_picks_cuda_by_vram_and_never_resolves_missing_to_cpu(self):
         devices=[GPU('GPU-a','5080',16000),GPU('GPU-b','3050',6144),GPU('cpu','CPU',0,'cpu','none')]
-        self.assertEqual(preferred_device(devices,'').uuid,'GPU-b')
+        self.assertEqual(preferred_device(list(reversed(devices)),'').uuid,'GPU-a')
+        self.assertEqual(preferred_device(devices,'GPU-b').uuid,'GPU-b')
         self.assertEqual(preferred_device(devices,'cpu').uuid,'cpu')
         with patch('vrc_translator.hardware.list_gpus',return_value=devices[:2]):
             with self.assertRaisesRegex(RuntimeError,'自動的なCPU退避は行いません'): resolve_device('GPU-missing')

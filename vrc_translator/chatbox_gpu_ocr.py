@@ -54,7 +54,7 @@ def pick_adapter(adapters, selected):
     if selected == 'auto':
         if not adapters:
             raise RuntimeError('利用できるGPUがありません。')
-        return next(((i, name) for i, name in adapters if 'RTX 3050' in name), adapters[0])
+        return adapters[0]
     for index, name in adapters:
         if name == selected:
             return index, name

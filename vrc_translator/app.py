@@ -315,7 +315,7 @@ class App(QMainWindow):
         self.ocr_page = QWidget(); self.ocr_page.setObjectName('page')
         self.tabs.addTab(self.ocr_page, 'チャットOCR')
         ocr_form = QFormLayout(self.ocr_page)
-        choices = {'auto':'GPU自動（RTX 3050を優先）'}
+        choices = {'auto':'GPU自動（Windowsの既定アダプター）'}
         choices.update((name, name) for _, name in graphics_adapters())
         selected = self.config.chatbox_ocr_device
         if selected not in choices and selected not in ('cpu', 'windows'):

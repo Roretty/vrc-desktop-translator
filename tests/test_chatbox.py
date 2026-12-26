@@ -48,10 +48,10 @@ class ChatboxRefreshTests(unittest.TestCase):
 
 
 class ChatboxDetectionTests(unittest.TestCase):
-    def test_gpu_selection_by_name_and_auto_3050(self):
+    def test_gpu_selection_by_name_and_auto_default_adapter(self):
         cards = [(0, "NVIDIA GeForce RTX 5080"), (2, "NVIDIA GeForce RTX 3050")]
-        self.assertEqual(pick_adapter(cards, 'auto'), cards[1])
-        self.assertEqual(pick_adapter(cards, cards[0][1]), cards[0])
+        self.assertEqual(pick_adapter(cards, 'auto'), cards[0])
+        self.assertEqual(pick_adapter(cards, cards[1][1]), cards[1])
         with self.assertRaises(RuntimeError):
             pick_adapter(cards, 'unavailable')
 

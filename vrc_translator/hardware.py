@@ -93,9 +93,11 @@ def list_compute_devices(cpu_name='CPU'):
 def preferred_device(devices, saved=''):
     existing=next((d for d in devices if d.uuid==saved),None)
     if existing: return existing
-    return next((d for d in devices if d.backend=='cuda' and '3050' in d.name),None) or next(
-        (d for d in devices if d.backend=='cuda'),None) or next(
-        (d for d in devices if d.backend=='vulkan'),devices[-1])
+    for backend in ('cuda', 'vulkan'):
+        matching = [d for d in devices if d.backend == backend]
+        if matching:
+            return max(matching, key=lambda d: d.memory_mb)
+    return devices[-1]
 
 
 def resolve_device(identity):

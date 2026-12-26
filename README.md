@@ -1,10 +1,10 @@
-# VRC Desktop Translator 2.3.6
+# VRC Desktop Translator 2.3.7
 
 [紹介サイト](https://feathercloth.uk/vrc-translator/) · [初期設定・使い方](https://feathercloth.uk/vrc-translator/guide.html)
 
 Windows向けの非公式VRChat翻訳アプリです。音声翻訳とOSC送信、GPU対応の吹き出しOCR、SteamVR字幕に対応します。このリポジトリはソース配布です。Windows向けにビルドするには Python 3.12 x64 と .NET 9 SDK を用意し、PowerShellで `./build.ps1` を実行してください。
 
-以下には過去バージョンの記述も含まれます。現在の吹き出し設定は「設定 → チャットOCR」です。PP-OCRv5で文字を読み取り、ロード中の翻訳モデルを使います。
+以下には過去バージョンの記述も含まれます。特定のGPUは必須ではありません。現在の吹き出し設定は「設定 → チャットOCR」です。PP-OCRv5で文字を読み取り、ロード中の翻訳モデルを使います。
 
 2.0.1では数値だけが変わる通知・説明文の翻訳を再利用して、外部APIの待ち時間を減らしました。2.0.0から、同じローカル翻訳エンジンを外部アプリから使える「翻訳API」を利用できます。Minecraft専用モデルや別のGPU推論プロセスは起動しません。既存の音声・字幕・OSCと、CPU/GPU・翻訳モデルの選択を引き継ぎます。APIは初期状態で停止しています。
 
@@ -194,7 +194,7 @@ Windows 11用のローカル会話翻訳アプリ。Pythonのインストール�
 
 1. VRChatで使う場合はVRChatを起動します。単独の翻訳ツールとして使う場合は起動不要です。
 2. 左下の「設定」→「音声・スピーカーの設定」で、自分のマイクを選びます。感度・区切り時間・OSCポートもここで調整できます。
-3. 「設定」→「モデル・GPU」で **翻訳に使うCPU/GPU** と **音声認識に使うCPU/GPU** を確認します。このPCでは従来のRTX 3050を引き継ぎます。別PCではそのPCのGPU・CPUを検出します。
+3. 「設定」→「モデル・GPU」で **翻訳に使うCPU/GPU** と **音声認識に使うCPU/GPU** を確認します。そのPCのGPUとCPUを検出し、保存した選択が有効なら引き継ぎます。
 4. 「翻訳を開始」を押します。
 5. 自分の訳文をVRChatへ出す場合は、VRChatのAction Menu → Options → OSC → Enabled を有効にし、アプリの「Chatboxへ送信」をチェックします。
 
@@ -277,8 +277,8 @@ VADは音量による区切りとSilero音声検出を組み合わせていま�
 | --- | --- | --- | --- |
 | Hy-MT3-1.8B | Q4_K_M / 1.35GB | Tencent公式GGUF | Q8_0（1.91GB）も選択可 |
 | Hy-MT3-7B | IQ2 / 3.87GB | Tencent公式GGUF | Q4_K_M（5.15GB）・Q8_0（8.73GB）も選択可 |
-| PLaMo 3 Translate 2B | Q4_K_M / 1.81GB | PFN公式GGUF | RTX 3050向け |
-| PLaMo 3 Translate 8B | Q4_K_M / 5.28GB | PFN公式GGUF | RTX 5080向け |
+| PLaMo 3 Translate 2B | Q4_K_M / 1.81GB | PFN公式GGUF | 軽量モデル |
+| PLaMo 3 Translate 8B | Q4_K_M / 5.28GB | PFN公式GGUF | メモリに余裕がある環境向け |
 | Hy-MT2-1.8B | Q8_0 / 1.91GB | Tencent公式GGUF | Q6_K・Q4_K_Mも選択可 |
 | Hy-MT2-7B | Q4_K_M / 4.62GB | Tencent公式GGUF | base ASRとの組合せを推奨。余裕は小さい |
 | TranslateGemma-4B | Q8_0 / 4.13GB | mradermacher変換GGUF | Q6_K・Q4_K_Mも選択可。Google製の元モデル、Gemmaライセンス |
@@ -301,7 +301,7 @@ Qwen3.5のQ4_K_Mは**ファイルだけで5.68GB**あるため、ASRと同時使
 - **翻訳用Vulkan:** Intel/AMD等の対応GPU・内蔵GPUで翻訳。音声認識にはCPUまたはNVIDIA GPUを独立して選択できます。VulkanドライバーはGPUメーカー提供のものが必要です。表示するメモリ容量には共有RAMが含まれる場合があり、専用VRAM容量ではありません。内蔵GPUのほうがCPUより速いとは限りません。
 - **翻訳用CPU:** 翻訳モデルをCPUで実行。音声認識もCPUにすればGPU不要です。CPUで補う範囲の上限は、全体をCPUで実行するこのモードには適用しません。
 - **音声認識用CPU/GPU:** 現在のCTranslate2版WhisperはCPU/CUDAに対応するため、音声認識の一覧にはCPUとNVIDIA GPUだけを表示します。Vulkanによる音声認識には対応していません。
-- 保存したGPUが存在しない場合は、3050 → ほかのCUDA GPU → Vulkan GPU → CPUの順で候補を選び直し、画面の履歴に通知します。自動で翻訳は開始しません。利用前に処理先とモデルを確認してください。
+- 保存したGPUが存在しない場合は、CUDA GPU → Vulkan GPU → CPUの順で候補を選び直します。同じ方式のGPUが複数ある場合は検出したメモリ容量の大きいものを候補にします。自動で翻訳は開始しません。利用前に処理先とモデルを確認してください。
 - CPUスレッド数は0なら物理コア数から余裕を残して自動決定（最大8）。手動指定も可能です。大きいモデルは低速になり得るため、まず「軽量設定」を試してください。未取得モデルは取得ボタンで準備します。
 - 実行部品はllama.cpp公式b11223のCUDA・Vulkan・CPU版を分離して同梱し、取得時に公式SHA256を照合しています。モデルごとのchat templateや翻訳プロンプトは変更しません。
 
@@ -384,7 +384,7 @@ Windows 11、RTX 3050 6GBで、GUI起動、モデル読込、日中・中日・�
 - モデルが未取得: 「モデル・GPU」で取得を押します。
 - 音声バーが動かない: マイク、VRChat起動状態、出力先、Windowsのマイク権限を確認します。
 - GPUが使えない: GPUメーカーのドライバーと同梱部品を確認し、再検出してください。GPUなしのPCではCPUを選べます。
-- メモリ不足: GPUを確認し、他の3050利用アプリを閉じるか軽量モデルへ変更します。
+- メモリ不足: GPUを確認し、同じGPUを使用する他のアプリを閉じるか軽量モデルへ変更します。
 - OSCが表示されない: VRChatのOSCを有効にし、アプリの送信チェックとポート9000を確認します。
 - 重複起動: 既存のアプリウィンドウを使用します。二重起動は防止しています。
 - アプリを別PCへ移す: `_internal` と `data` を含むフォルダ全体をコピーしてください。
